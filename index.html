@@ -132,8 +132,8 @@ html.imm .reading{padding:90px 7% 150px}
 html.imm .imm-bar{display:block;position:absolute;top:0;left:0;right:0;height:5px;background:rgba(255,255,255,.14)}
 .imm-bar i{display:block;height:100%;width:0;background:#9fc4ee}
 html.imm .imm-ctl{display:grid;grid-template-columns:1fr auto auto;gap:10px;position:absolute;left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom))}
-html.imm .imm-ctl #imm-skip{display:none}
-html.imm[data-step="intro"] .imm-ctl #imm-skip{display:block}
+html.imm .imm-ctl #imm-skip{display:block}
+html.imm[data-vis="rev"][data-step="run"] .imm-ctl #imm-skip{display:none}
 .imm-ctl .btn{background:rgba(255,255,255,.12);color:#f4f8fd;border-color:rgba(255,255,255,.3)}
 .imm-ctl #imm-go{background:#f4f8fd;color:#0e1b2c;border-color:#f4f8fd;font-size:17px}
 html.imm #p-treino .exname{position:fixed;z-index:101;top:max(42px,calc(env(safe-area-inset-top) + 34px));left:0;right:0;margin:0;font-size:16px;color:#dbe7f5;pointer-events:none}
@@ -600,7 +600,10 @@ details ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px
           <path id="merg-maze" d="" fill="none" stroke="#4fd8e8" stroke-opacity=".28" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" display="none"/>
           <path id="merg-done" d="" fill="none" stroke="#7bf0ff" stroke-opacity="1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" display="none"/>
           <path id="merg-nodes" d="" fill="none" stroke="#bff3fa" stroke-opacity=".8" stroke-width="2.5" display="none"/>
-          <g id="merg-badges" display="none"></g>
+          <g id="merg-msg" display="none">
+            <rect id="merg-msg-b" x="0" y="0" width="0" height="0" rx="12" fill="#0a1020" fill-opacity=".78" stroke="#4fd8e8" stroke-opacity=".35" stroke-width="1.5"/>
+            <text id="merg-msg-t" x="0" y="0" text-anchor="middle" font-size="22" font-weight="800" fill="#eaf4ff"></text>
+          </g>
           <path id="guide" d="" fill="none" stroke="#ffffff" stroke-opacity=".16" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round"/>
           <circle id="fl-ring" cx="150" cy="150" r="100" fill="none" stroke="#9fc4ee" stroke-opacity=".55" stroke-width="3" display="none"/>
           <circle id="dot-glow" cx="150" cy="150" r="34" fill="url(#glow)"/>
@@ -859,7 +862,7 @@ details ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px
           <li><b>Piscar com calma:</b> feche os olhos devagar, segure 1 segundo e abra. Ao olhar para a tela, a gente pisca bem menos e os olhos ressecam.</li>
           <li><b>Acompanhar o ponto:</b> siga o ponto só com os olhos, sem mexer a cabeça. Lado a lado, para cima e para baixo, em círculo e em oito deitado.</li>
           <li><b>Mãos ao redor:</b> uma bola fica parada no meio e duas mãos abanam como se estivessem rente ao seu rosto, mudando de posição a cada 6 segundos: nas laterais, na diagonal, em cima e embaixo, e na outra diagonal. Mantenha os olhos na bola e só perceba o movimento, sem olhar direto para as mãos. Você escolhe de 1 a 5 minutos.</li>
-          <li><b>Pulmão Mergulhador:</b> uma bolinha atravessa um labirinto em espiral até o centro, sempre na mesma velocidade. Encha o peito na contagem de 3 e, quando ela largar, segure o ar e acompanhe só com os olhos, sem mexer a cabeça. Cada volta do labirinto tem o desenho de um pulmão e um nome — fumante, fraco, normal, atleta e forte: o desenho acende quando a bolinha chega naquela volta, e o nome também aparece no texto embaixo. O trecho já percorrido fica aceso, então dá para ver quanto falta, e o texto mostra os segundos que restam. Escolha 30, 45, 60 ou 90 segundos de mergulho, mais 3 segundos no fim para soltar o ar. Não force: se faltar ar antes, solte devagar e continue acompanhando a bolinha. Quem tem pressão alta, problema de coração, enxaqueca, epilepsia ou está grávida deve falar com o médico antes de prender a respiração, e ninguém deve fazer isso dentro ou perto da água.</li>
+          <li><b>Pulmão Mergulhador:</b> uma bolinha atravessa um labirinto em espiral até o centro, sempre na mesma velocidade. Encha o peito na contagem de 3 e, quando ela largar, segure o ar e acompanhe só com os olhos, sem mexer a cabeça. A cada curva do labirinto aparece no meio da tela uma frase curta de incentivo, e o trecho já percorrido fica aceso. Durante o mergulho a tela fica limpa: o tempo que falta aparece no alto, à direita. O botão do meio vira <b>Reiniciar</b> e recomeça o exercício do zero quando você quiser. O trecho já percorrido fica aceso, então dá para ver quanto falta, e o texto mostra os segundos que restam. Escolha 30, 45, 60 ou 90 segundos de mergulho, mais 3 segundos no fim para soltar o ar. Não force: se faltar ar antes, solte devagar e continue acompanhando a bolinha. Quem tem pressão alta, problema de coração, enxaqueca, epilepsia ou está grávida deve falar com o médico antes de prender a respiração, e ninguém deve fazer isso dentro ou perto da água.</li>
           <li><b>Respiração guiada:</b> um círculo cresce, para e diminui no ritmo da respiração, e a voz diz "Inspire", "Segure" e "Solte". Escolha entre Calma (4 s inspirando, 6 s soltando), Quadrada (4-4-4-4), 4-7-8 e Antes de dormir (4 s inspirando, 2 s segurando, 6 s soltando). Inspire pelo nariz e solte o ar devagar. A duração (1 a 5 minutos) é ajustada para ciclos inteiros.</li>
           <li><b>Alongar pescoço e ombros:</b> passos guiados, com voz e contagem: inclinar a cabeça para os lados, queixo ao peito, subir e soltar os ombros e girá-los para trás. Devagar e sem forçar.</li>
           <li><b>Compressa morna:</b> toalha limpa em água morna (nunca quente) sobre as pálpebras fechadas por cerca de 2 minutos, respirando devagar.</li>
@@ -1123,7 +1126,7 @@ details ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px
               text:"Acompanhe o círculo: inspire pelo nariz quando ele crescer, segure se for pedido e solte o ar devagar quando ele diminuir. Ombros soltos, olhar suave." },
     merg:   { name:"Pulmão Mergulhador", vis:"dot", path:"merg",
               say:"Encha o peito, segure o ar e acompanhe a bolinha até o centro do labirinto.",
-              text:"Encha o peito na contagem de 3 e segure o ar quando a bolinha largar. Acompanhe só com os olhos até o centro, passando por fumante, fraco, normal, atleta e forte. Se faltar ar antes, solte devagar e siga acompanhando a bolinha." },
+              text:"Encha o peito na contagem de 3 e segure o ar quando a bolinha largar. Acompanhe só com os olhos até o centro do labirinto, sem mexer a cabeça. Se faltar ar antes, solte devagar e siga acompanhando a bolinha." },
     spiral: { name:"Espiral", vis:"dot", path:"spiral",
               say:"Acompanhe o ponto desenhando uma espiral, só com os olhos.",
               text:"Acompanhe o ponto que desenha uma espiral, do centro para fora e de volta. Só os olhos se movem." },
@@ -4888,7 +4891,7 @@ details ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px
     } else if (progKey === "roda"){
       $("prog-sum").textContent = "Jogo de atenção: uma roda gira com os números de 1 a 99 e você toca neles em ordem, o mais rápido que puder. Tempo livre, com cronômetro. Comece com a roda Parada ou Lenta se der tontura.";
     } else if (progKey === "mergulho"){
-      $("prog-sum").textContent = "Uma bolinha atravessa um labirinto em espiral até o centro, sempre na mesma velocidade. Encha o peito na contagem de 3 e segure o ar quando ela largar: são " + mergSec + " segundos até o centro, mais 3 para soltar o ar. Cada volta é um pulmão — fumante, fraco, normal, atleta e forte — e o desenho acende quando você chega nele. O caminho já percorrido fica aceso, então dá para ver o quanto falta. Se faltar ar antes, solte devagar e continue acompanhando a bolinha — nada de forçar.";
+      $("prog-sum").textContent = "Uma bolinha atravessa um labirinto em espiral até o centro, sempre na mesma velocidade. Encha o peito na contagem de 3 e segure o ar quando ela largar: são " + mergSec + " segundos até o centro, mais 3 para soltar o ar. A cada curva aparece uma frase de incentivo, e o caminho já percorrido fica aceso, então dá para ver o quanto falta. Se faltar ar antes, solte devagar e continue acompanhando a bolinha — nada de forçar.";
     } else if (progKey === "caca"){
       $("prog-sum").textContent = "Jogo de busca: a grade é toda do mesmo símbolo, menos um. Toque no diferente. " + (oddLv === "f" ? "Fácil: símbolos bem diferentes entre si (6 e 9, O e Q), grade de 3×3 até 5×5, crescendo a cada 2 acertos; a dica acende depois de 10 segundos." : oddLv === "m" ? "Médio: símbolos parecidos (8 e B, 5 e S, 0 e O), grade de 4×4 até 7×7, crescendo a cada 2 acertos; a dica acende depois de 18 segundos." : "Difícil: blocos de três números quase iguais (888 e 808), grade de 4×4 até 6×6, crescendo a cada 3 acertos; a dica acende depois de 30 segundos.") + " " + mins + ".";
     } else if (progKey === "saltos"){
@@ -5350,22 +5353,31 @@ details ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px
     p.push([(L + R) / 2, T]); p.push([(L + R) / 2, (T + B) / 2]);
     return p;
   })();
-  var mergPh = 0, mergEt = -1, mergBK = "";
-  var MERG_ET = [["Fumante", "#9c8b80"], ["Fraco", "#9aa3b4"], ["Normal", "#9fc4ee"], ["Atleta", "#ff9fb0"], ["Forte", "#3ddc84"]];
-  var MERG_BY = [53, 79, 105, 131, 170];                         // altura de cada etiqueta, no vão entre dois anéis
-  var LUNG_D = "M11 0.5 L11 9 M10.4 9.4 C5.6 10 2.4 13.8 2.6 19.2 C2.7 22.4 4.4 24.3 6.8 23.9 C9.1 23.5 10.3 21.5 10.4 18.4 Z M11.6 9.4 C16.4 10 19.6 13.8 19.4 19.2 C19.3 22.4 17.6 24.3 15.2 23.9 C12.9 23.5 11.7 21.5 11.6 18.4 Z";
-  function mergBadges(){
-    var g = $("merg-badges"), key = [V.cx, V.cy, V.kx, V.ky, V.f].join(","), i, q, gg, bs;
-    if (key === mergBK) return;
-    mergBK = key; g.innerHTML = "";
-    bs = Math.max(0.5, Math.min(1.4, Math.abs(mapXY(150, 26, false)[1] - mapXY(150, 0, false)[1]) / 54));
-    for (i = 0; i < MERG_ET.length; i++){
-      q = mapXY(150, MERG_BY[i], false);
-      gg = sv("g", { transform:"translate(" + q[0].toFixed(1) + "," + q[1].toFixed(1) + ") scale(" + bs.toFixed(3) + ")", "data-x":q[0].toFixed(1), "data-y":q[1].toFixed(1), "data-s":bs.toFixed(3) }, g);
-      sv("path", { d:LUNG_D, transform:"translate(-11,-26)", fill:MERG_ET[i][1], "fill-opacity":".75", stroke:MERG_ET[i][1], "stroke-width":"1.6", "stroke-linecap":"round", "stroke-linejoin":"round" }, gg);
-      var tx = sv("text", { x:"0", y:"13", "text-anchor":"middle", "font-size":"13", "font-weight":"800", fill:MERG_ET[i][1] }, gg);
-      tx.textContent = MERG_ET[i][0];
-    }
+  var mergPh = 0;
+  var MERG_FR = [
+    ["Muito bem", "Isso mesmo", "Bom ritmo", "Tranquilo assim", "Ombros soltos", "Só os olhos na bolinha"],
+    ["Você consegue", "Está indo bem", "Firme aí", "Continue assim", "Mais um trecho", "No seu ritmo"],
+    ["Quase lá", "Falta pouco", "Só mais um pouquinho", "Aguenta firme", "Último trecho", "Tá chegando"]
+  ];
+  var mergSeg = -1, mergMsg = "", mergMT = -9;
+  function mergFrase(u){                                         // uma frase diferente da anterior, conforme o trecho
+    var g = MERG_FR[u < 0.35 ? 0 : u < 0.7 ? 1 : 2], f, k = 0;
+    do { f = g[Math.floor(Math.random() * g.length)]; k++; } while (f === mergMsg && k < 8);
+    return f;
+  }
+  function mergAviso(t){                                         // mostra a frase por um tempo e apaga devagar
+    var mg = $("merg-msg"), tx = $("merg-msg-t"), bx = $("merg-msg-b"), id = t - mergMT, op, fs, bb;
+    op = !mergMsg ? 0 : id < 1.9 ? 1 : Math.max(0, 1 - (id - 1.9) / 0.8);
+    if (op <= 0){ mg.setAttribute("display", "none"); return; }
+    fs = Math.max(15, Math.min(30, V.w * 0.058));
+    tx.textContent = mergMsg;
+    tx.setAttribute("font-size", fs.toFixed(1));
+    tx.setAttribute("x", V.cx.toFixed(1)); tx.setAttribute("y", (V.cy + fs * 0.36).toFixed(1));
+    mg.setAttribute("display", ""); mg.setAttribute("opacity", op.toFixed(2));
+    bb = tx.getBBox();
+    bx.setAttribute("x", (bb.x - fs * 0.6).toFixed(1)); bx.setAttribute("y", (bb.y - fs * 0.34).toFixed(1));
+    bx.setAttribute("width", (bb.width + fs * 1.2).toFixed(1)); bx.setAttribute("height", (bb.height + fs * 0.68).toFixed(1));
+    bx.setAttribute("rx", (fs * 0.5).toFixed(1));
   }
   function mergGeom(){                                           // pontos já em pixels, com o comprimento acumulado
     var pts = [], cum = [0], i, q, d = 0;
@@ -5392,24 +5404,19 @@ details ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px
             "A" + rx.toFixed(1) + " " + ry.toFixed(1) + " 0 1 0 " + (g.pts[i][0] - rx).toFixed(1) + " " + g.pts[i][1].toFixed(1) +
             "A" + rx.toFixed(1) + " " + ry.toFixed(1) + " 0 1 0 " + (g.pts[i][0] + rx).toFixed(1) + " " + g.pts[i][1].toFixed(1);
     }
-    var et = Math.max(0, Math.min(MERG_ET.length - 1, Math.floor((r[2] - 1) / 4)));
-    mergBadges(); $("merg-badges").setAttribute("display", "");
-    for (i = 0; i < $("merg-badges").children.length; i++){
-      var bg = $("merg-badges").children[i], at = !intro && i === et, bse = +bg.getAttribute("data-s");
-      bg.setAttribute("opacity", intro ? ".45" : i <= et ? "1" : ".3");
-      bg.setAttribute("transform", "translate(" + bg.getAttribute("data-x") + "," + bg.getAttribute("data-y") + ") scale(" + (at ? bse * 1.18 : bse).toFixed(3) + ")");
-    }
-    if (!intro && et !== mergEt){ if (mergEt >= 0 && et > mergEt){ tone(620 + 90 * et, 0, 0.09, 0.1); buzz(18); } mergEt = et; }
     $("merg-maze").setAttribute("d", dm); $("merg-maze").setAttribute("display", "");
     $("merg-done").setAttribute("d", dd); $("merg-done").setAttribute("display", "");
     $("merg-nodes").setAttribute("d", dn); $("merg-nodes").setAttribute("display", "");
-    if (intro){ mergPh = 0; mergEt = -1; return "Encha o peito devagar"; }
+    if (intro){ mergPh = 0; mergSeg = -1; mergMsg = ""; mergMT = -9; mergAviso(t); return "Encha o peito devagar"; }
     if (u < 1){
-      if (mergPh < 1){ mergPh = 1; tone(560, 0, 0.14, 0.12); buzz(25); }
-      return "Segure o ar · " + Math.max(1, Math.ceil(mergSec - t)) + " s · pulmão " + MERG_ET[et][0];
+      if (mergPh < 1){ mergPh = 1; mergSeg = -1; tone(560, 0, 0.14, 0.12); buzz(25); }
+      if (r[2] !== mergSeg){ mergSeg = r[2]; mergMsg = mergFrase(u); mergMT = t; tone(640, 0, 0.05, 0.05); }   // a cada curva, uma frase
+      mergAviso(t);
+      return "";                                                 // durante o mergulho a tela fica limpa; o tempo aparece no alto
     }
-    if (mergPh < 2){ mergPh = 2; tone(760, 0, 0.1, 0.13); tone(980, 0.1, 0.16, 0.13); buzz(40); }
-    return "Chegou! Pulmão Forte · solte o ar";
+    if (mergPh < 2){ mergPh = 2; mergMsg = "Chegou! Solte o ar devagar"; mergMT = t; tone(760, 0, 0.1, 0.13); tone(980, 0.1, 0.16, 0.13); buzz(40); }
+    mergAviso(t);
+    return "";
   }
   function mapXY(x, y, uni){   // coordenadas lógicas (0–300) para pixels; "uni" mantém a proporção (oito deitado)
     if (uni === "L"){ var Ls = Math.min(V.uh * 0.78 / 180, V.w * 0.8 / 120); return [V.cx + (x - 150) * Ls, V.cy + (y - 150) * Ls]; }   // letras: escala única
@@ -5707,7 +5714,7 @@ details ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px
   }
 
   function show(vis){
-    $("merg-maze").setAttribute("display", "none"); $("merg-done").setAttribute("display", "none"); $("merg-nodes").setAttribute("display", "none"); $("merg-badges").setAttribute("display", "none");
+    $("merg-maze").setAttribute("display", "none"); $("merg-done").setAttribute("display", "none"); $("merg-nodes").setAttribute("display", "none"); $("merg-msg").setAttribute("display", "none");
     $("fl-ring").setAttribute("display", "none"); dot2.setAttribute("display", "none"); dotGlow.setAttribute("display", ""); dot.setAttribute("fill", "#ffc247"); dot.setAttribute("display", ""); if (pjG) pjG.setAttribute("display", "none"); if (latG) latG.setAttribute("display", "none");
     gDot.setAttribute("display", (vis === "dot" || vis === "nearfar" || vis === "grow" || vis === "hands" || vis === "periph") ? "" : "none");
     $("flash").setAttribute("opacity", "0"); $("g-nums").setAttribute("display", "none");
@@ -6006,6 +6013,7 @@ details ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px
     $("tag").textContent = st.type === "intro" ? "A seguir" : "Agora";
     $("hint").textContent = st.ex.text;
     guideKey = st.ex.vis === "dot" ? st.ex.path : "";
+    updateButtons();                                           // "Pular" na explicação, "Reiniciar" durante o exercício
     rndReset(); latReset(); cdShow = false; dsShow = false; dsOff = 0; dsT0 = 0; cdOff = 0;
     if (st.ex.vis === "desal"){ seqStart("desal", phraseList().length); dsKey = ""; }      // sequência nova de frases a cada vez
     if (st.ex.vis === "code"){ seqStart("code", CODE_P.length); cdKey = ""; }
@@ -6285,6 +6293,7 @@ details ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px
     if (!started){ go.textContent = "Iniciar"; $("reset").hidden = true; }
     else { go.textContent = running ? "Pausar" : "Continuar"; $("reset").hidden = false; }
     $("imm-go").textContent = running ? "Pausar" : "Continuar";
+    $("imm-skip").textContent = (started && steps[idx] && steps[idx].type === "intro") ? "Pular" : "Reiniciar";
   }
   $("go").addEventListener("click", function(){ if (!started) start(); else if (waitingRot){ skipStep = steps[idx].n; resumeRun(); } else togglePause(); });
   $("reset").addEventListener("click", reset);
@@ -6293,8 +6302,11 @@ details ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px
   $("rot-never").addEventListener("click", function(){ rotSkip = true; resumeRun(); });
   $("rot-exit").addEventListener("click", reset);
   $("imm-exit").addEventListener("click", reset);
-  $("imm-skip").addEventListener("click", function(){   // pula a explicação e começa o exercício já
-    if (!started || !running || steps[idx].type !== "intro") return;
+  $("imm-skip").addEventListener("click", function(){   // na explicação pula; no exercício recomeça do zero
+    if (!started || !running) return;
+    if (steps[idx].type !== "intro"){
+      hush(); elapsed = steps[idx].start; enterStep(); paint(); return;
+    }
     hush();
     var rem = steps[idx].start + steps[idx].dur - elapsed;     // o tempo pulado sai do total (e do cronômetro)
     steps[idx].dur -= rem;
@@ -8122,7 +8134,6 @@ details ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px
 })();
 </script>
 <script>
-/* registra o modo offline só quando o app está num endereço http(s); aberto como arquivo, segue igual */
 try {
   if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0){
     window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });

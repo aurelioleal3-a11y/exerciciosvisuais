@@ -1,5 +1,5 @@
 /* modo offline: guarda o app no aparelho e serve mesmo sem internet */
-var CACHE = "olhos-v1";
+var CACHE = "olhos-v2";
 var ARQ = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", function(e){
@@ -16,6 +16,13 @@ self.addEventListener("fetch", function(e){
   var req = e.request;
   if (req.method !== "GET") return;
   if (new URL(req.url).origin !== location.origin) return;     // fontes e afins: deixa o navegador cuidar
+  if (req.mode === "navigate" || /index\.html$|\/$/.test(new URL(req.url).pathname)){
+    e.respondWith(fetch(req).then(function(res){                 // app: rede primeiro, para pegar a versão nova
+      var c2 = res.clone(); caches.open(CACHE).then(function(c){ c.put(req, c2); });
+      return res;
+    }).catch(function(){ return caches.match(req).then(function(h){ return h || caches.match("./index.html"); }); }));
+    return;
+  }
   e.respondWith(
     caches.match(req).then(function(hit){
       if (hit) return hit;
